@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:FlashCards.ViewModels"
+             x:Class="FlashCards.QuizPage"
+             x:DataType="vm:QuizViewModel"
+             Title="Quiz">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16" MaximumWidthRequest="500">
+
+            <Border Style="{StaticResource Panel}">
+                <Label Text="{Binding Question}" Style="{StaticResource TitleText}" />
+            </Border>
+
+            <Label Text="{Binding Message}" Style="{StaticResource BodyText}" />
+
+            <Entry Text="{Binding UserAnswer}" Placeholder="Type your answer"
+                   IsEnabled="{Binding IsWaiting}" />
+
+            <Button Text="Check" Command="{Binding CheckCommand}" />
+            <Button Text="Next" Command="{Binding NextCommand}" />
+            <Button Text="Start again" Command="{Binding StartCommand}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:FlashCards.ViewModels"
+             xmlns:models="clr-namespace:FlashCards.Models"
+             x:Class="FlashCards.CardsPage"
+             x:DataType="vm:CardsViewModel"
+             Title="My Cards">
+
+    <Grid RowDefinitions="Auto, Auto, *" RowSpacing="12"
+          Padding="24" MaximumWidthRequest="500">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="8">
+            <Label Text="Question" Style="{StaticResource BodyText}" />
+            <Entry Text="{Binding Question}" Placeholder="e.g. apple" MaxLength="100" />
+            <Label Text="Answer" Style="{StaticResource BodyText}" />
+            <Entry Text="{Binding Answer}" Placeholder="e.g. elma" MaxLength="100" />
+            <Button Text="Add card" Command="{Binding AddCommand}" />
+        </VerticalStackLayout>
+
+        <Label Grid.Row="1" Text="{Binding Message}" Style="{StaticResource BodyText}" />
+
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Cards}">
+
+            <CollectionView.EmptyView>
+                <Label Text="No cards yet. Add your first one above."
+                       Style="{StaticResource BodyText}" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Card">
+                    <Grid ColumnDefinitions="*, Auto" Padding="0,6">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Question}" FontAttributes="Bold"
+                                   Style="{StaticResource BodyText}" />
+                            <Label Text="{Binding Answer}"
+                                   Style="{StaticResource BodyText}" />
+                        </VerticalStackLayout>
+                        <Button Grid.Column="1" Text="Delete" VerticalOptions="Center"
+                                CommandParameter="{Binding .}"
+                                Clicked="OnDeleteClicked" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+    </Grid>
+
+</ContentPage>

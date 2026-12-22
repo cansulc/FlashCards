@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:local="clr-namespace:FlashCards"
+       x:Class="FlashCards.AppShell"
+       Shell.UnselectedColor="{AppThemeBinding Light={StaticResource Gray600}, Dark={StaticResource Gray200}}"
+       Title="FlashCards">
+
+    <TabBar>
+        <ShellContent Title="Home" Route="home"
+                      ContentTemplate="{DataTemplate local:HomePage}" />
+        <ShellContent Title="My Cards" Route="cards"
+                      ContentTemplate="{DataTemplate local:CardsPage}" />
+        <ShellContent Title="Quiz" Route="quiz"
+                      ContentTemplate="{DataTemplate local:QuizPage}" />
+    </TabBar>
+
+</Shell>
